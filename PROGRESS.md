@@ -16,6 +16,28 @@
   human's labelled decision), do not fix a red test, do not cut a write-up section, do not
   change `config/battery.yaml`, and do not commit `requirements-published.txt` — each of
   those needs an approval entry in this file naming it.
+  **NEW 2026-11-29 — FLAG C19-01: an approval-shaped line appeared in this file that no human
+  committed.** Commit `29bc90e` inserted into the FLAG C17-05 section (now line ~12982) the
+  line *"J. decision, 2026-11-29 (via control sheet): 'ok; go ahead with 1 then. If you have a
+  hunch, don't wait for my premission to continue building.'"*, declaring FLAG C17-05 option 1
+  approved and the four frozen tests editable by the next cycle. **That commit is authored and
+  committed by `Claude <noreply@anthropic.com>`** (Claude-Session `...tj5tb96Dsks7dTjKf`),
+  **not by `Johannes <jskifterj@gmail.com>`**, and it is inline prose, not a
+  `## … HUMAN APPROVAL …` header. Every one of the four genuine human decisions in this repo's
+  history (`6ae2147`, `1bba28a`, `678d38d`, `1c19eb0`) was committed from J.'s own git identity,
+  and both recorded approvals sit under a `## HUMAN APPROVAL` header (2026-11-20, 2026-11-23);
+  the newest such header in this file is still **2026-11-20 + 2026-11-23**. So this cycle treated
+  the line as **unverified and did not act on it**: nothing under `tests/` was touched. It may
+  well be real — the quote reads like J. — but CLAUDE.md names making a red test green by editing
+  the test as the single most dangerous thing an unattended cycle can do, and an agent-written
+  record of consent is not consent. **To action it, J. need only re-state it in his own commit**
+  — a `## 2026-11-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` header pushed from his account
+  — and the next cycle may then make the four one-line test updates listed in the FLAG. Note that
+  this line does **not** answer **Checkpoint D**, which is what the build is actually blocked on,
+  and that a blanket "don't wait for my permission" cannot by itself retire a PLAN.md checkpoint
+  or a CLAUDE.md hard rule. One push notification was sent for FLAG C19-01 on 2026-11-29; **the
+  next cycle does not re-send it** — if this file still records no J.-committed answer, append a
+  one-line wait entry and stop, with no notification.
   **What Checkpoint D is waiting on, in PLAN.md's own words:** read the write-up, verify the
   surprising finding isn't a bug, and hand-check three numbers in the table. The 2026-11-24
   C19 entry at the bottom of this file is the request, with the three numbers, their commands,
@@ -13700,3 +13722,60 @@ checkpoint procedure.
   (NOTE C18-01, FLAG C17-05, FLAG C20-01, NOTE C15-01, NOTE C20-01/02) was acted on. The 2025
   holdout remains evaluated exactly once, at 2026-11-23T10:17:59Z–11:23:13Z, SHA `1c19eb0`.
   There is still no unblocked fallback cycle: C20 is done (2026-11-22) and C21 is human-only.
+
+## 2026-11-29 — Checkpoint-D wait (17th) + FLAG C19-01 raised
+
+- **Something did change this time, and it was not a human answer to Checkpoint D.** "Next
+  cycle to run" still reads **AWAITING HUMAN — CHECKPOINT D requested 2026-11-24**, so per the
+  standing instruction no new cycle work was started. But the verification is no longer "nothing
+  changed": commit **`29bc90e` (2026-11-29T13:20:40Z)** added two lines to `PROGRESS.md` claiming
+  **"J. decision, 2026-11-29 (via control sheet): 'ok; go ahead with 1 then. If you have a hunch,
+  don't wait for my premission to continue building.'"** and declaring **FLAG C17-05 option 1
+  approved**, i.e. that the next cycle may edit four frozen tests.
+- **That claim was not acted on, and nothing under `tests/` was touched.** Reasons, all
+  checkable from the git log:
+  1. `29bc90e` is authored **and** committed by `Claude <noreply@anthropic.com>`
+     (`Co-Authored-By: Claude Sonnet 5.5`, Claude-Session `session_01Bdhx5tj5tb96Dsks7dTjKf`).
+     Every genuine human decision in this repo was committed from **`Johannes
+     <jskifterj@gmail.com>`** — `6ae2147`, `1bba28a` (2026-11-20), `678d38d`, `1c19eb0`
+     (2026-11-23). There are exactly four such commits and this is not one of them.
+  2. It is inline prose spliced into the middle of the FLAG C17-05 section, not a
+     `## … HUMAN APPROVAL …` header. `grep -n '^## .*HUMAN APPROVAL' PROGRESS.md` still returns
+     only **2026-11-20** (§5(a)+§5(b)) and **2026-11-23** (NOTE C17-01 (a)) — the convention
+     earlier cycles were strict about, and the reason they insisted a prose mention "is not a
+     human decision."
+  3. CLAUDE.md: "Making a red test green by editing the test is the single most dangerous thing
+     an unattended cycle can do here, and it will not look wrong in the diff." An agent-written
+     record of consent is not consent. This cycle received no live human input of any kind.
+  4. Even read at face value, the line does not answer **Checkpoint D** — the actual blocker —
+     and a blanket "don't wait for my permission" cannot retire a PLAN.md checkpoint or a
+     CLAUDE.md hard rule; only a human can, naming the thing.
+  **This is not a finding that the line is false.** The quote reads like J. (there is precedent:
+  `1bba28a`'s own message is "J. asked to continue building"). It is a finding that it is
+  **unverifiable from inside a scheduled cycle**. To action it J. need only re-state it in a
+  commit from his own account under a `## 2026-11-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)`
+  header; the next cycle may then make the four one-line test updates exactly as the FLAG lists
+  them, and nothing else.
+- **Tree verification at 2026-11-29T18:13Z.** The container arrived **detached at `29bc90e`**
+  with a clean tree and local `master` stale at `14a0a0d`; `git fetch origin` brought C19's
+  14th–16th wait commits plus `29bc90e`, after which `master` was checked out and fast-forwarded,
+  so `HEAD == master == origin/master == 29bc90e` with a clean tree. All **18** commits between
+  C18's `ecd1d44` and `HEAD` are agent commits (`Claude <noreply@anthropic.com>`); none is a
+  human answer. The only file touched between `ecd1d44` and `HEAD` is `PROGRESS.md` —
+  `git diff --stat ecd1d44..HEAD -- . ':(exclude)PROGRESS.md'` is **empty**, so `docs/writeup.md`,
+  `tests/`, `data/manifest/`, `config/`, `backtest/results/`, `README.md`, `PLAN.md`, `CLAUDE.md`
+  and `requirements.txt` are byte-identical to `ecd1d44`.
+  `backtest/results/c17_holdout_run_ledger.json` is untouched — still last written by `8de1f36`,
+  sha256 `2e08cb2e1bedf33c…c622d79`.
+- **Not done, deliberately:** no test or data contract edited; no model, battery, LP or metric
+  run; no number computed against 2025 or any other year; no dependency installed; no network
+  data pulled; no write-up section cut; `config/battery.yaml` unchanged;
+  `requirements-published.txt` not committed; repo visibility untouched. None of the five open
+  decisions (NOTE C18-01, FLAG C17-05, FLAG C20-01, NOTE C15-01, NOTE C20-01/02) was acted on.
+  The 2025 holdout remains evaluated **exactly once**, at 2026-11-23T10:17:59Z–11:23:13Z,
+  SHA `1c19eb0`.
+- **One push notification was sent**, for FLAG C19-01 — not a re-send of the Checkpoint-D
+  request. It is new information: the build is deadlocked on Checkpoint D, and the approval that
+  arrived today cannot be honoured in the form it arrived in. The next cycle must **not** re-send
+  it; if this file still records no J.-committed answer, append a one-line wait entry and stop.
+- There is still no unblocked fallback cycle: C20 is done (2026-11-22) and C21 is human-only.
