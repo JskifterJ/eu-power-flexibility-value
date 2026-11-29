@@ -12979,6 +12979,8 @@ PLAN.md lists "before modifying a frozen test/contract" as a checkpoint, so they
 | `test_c16_checkpoint.py::test_artefact_scan_allows_the_structural_2025_dates` | the scan finds only structural 2025 dates | it now finds real 2025 rows |
 | `test_c20_gate.py::test_the_readme_claim_that_the_holdout_is_unevaluated_is_checked_against_the_store` | the README says "not evaluated" and the store agrees | the README now says it *was* evaluated, and the store agrees with *that* |
 
+**J. decision, 2026-11-29 (via control sheet): "ok; go ahead with 1 then. If you have a hunch, don't wait for my premission to continue building."** FLAG C17-05 option 1 is approved: the next cycle may make the one-line update to each of the four tests.
+
 The repair in each case is the same shape as J.'s §5(b) approval: point the assertion at the
 post-evaluation state. For the three C16 ones that is "the seal verification certifies the
 state **at Checkpoint C**, and a post-C17 tree cannot re-certify it" — most honestly a
