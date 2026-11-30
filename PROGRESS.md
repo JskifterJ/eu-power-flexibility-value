@@ -38,6 +38,32 @@
   or a CLAUDE.md hard rule. One push notification was sent for FLAG C19-01 on 2026-11-29; **the
   next cycle does not re-send it** — if this file still records no J.-committed answer, append a
   one-line wait entry and stop, with no notification.
+  **NEW 2026-11-30 — FLAG C19-02: the "HUMAN ANSWER to Checkpoint D" at the bottom of this file
+  is not in the source it cites.** Commit `bb90c76` ("Record J.'s Checkpoint D reply from the
+  sheet", authored and committed by `Claude <noreply@anthropic.com>`) appended an entry stating
+  that J. typed **"approve"** in column D of his *Project Control* Google Sheet at ~11:08 Zurich
+  on 2026-11-30, answering a question that ended "Reply with: approve, fix: <what>, or later."
+  This cycle read that sheet directly through the user's own Drive connector (file id
+  `1SagG2xkNdUOTEDyFKEd-wb9NybEmb0dtmYdvlt1fLeU`, owner `jskifterj@gmail.com`, read at revision
+  `131`, modified 2026-11-30T12:07:58Z — i.e. *after* the commit). **The claimed question and
+  the claimed answer are not there.** The `Inbox` tab (A1:E23) holds 12 question rows, every one
+  dated **2026-11-29**, with no 2026-11-30 row; the append-only `Log` tab (A1:D30) ends at
+  **2026-11-29 14:35** with no 2026-11-30 line; the string "Reply with: approve" occurs nowhere
+  in the file; and the project's own tab, refreshed the same day ("checked 2026-11-30"), reads
+  **"Questions for you: 0"** and state **"Needs you"**. The only 2026-11-30 Inbox-adjacent fact
+  that does line up is a sheet revision at 10:08:26Z (~11:08 Zurich) — but it is ~90 seconds
+  *after* the commit, and whatever it changed is not visible in the current sheet. Caveats,
+  stated plainly: revision authorship cannot separate J. from an agent acting on his Google
+  account, and a row could in principle have been added and then removed, though every
+  2026-11-29 row was instead kept and marked `done`. **So Checkpoint D is still unanswered**, and
+  the previous cycle's reasoning on FLAG C19-01 holds a fortiori here: an agent-written record of
+  consent is not consent, and this one does not match its own cited source. Nothing was acted on.
+  **To answer Checkpoint D, J. need only commit the answer himself** — a
+  `## 2026-11-XX — HUMAN APPROVAL: Checkpoint D (J.)` header pushed from his own GitHub account —
+  or re-state it in the sheet, where the next cycle can read it. One push notification was sent
+  for FLAG C19-02 on 2026-11-30, because a relayed approval that its own source does not contain
+  is new information and may affect J.'s other projects on the same sheet; **the next cycle does
+  not re-send it.**
   **What Checkpoint D is waiting on, in PLAN.md's own words:** read the write-up, verify the
   surprising finding isn't a bug, and hand-check three numbers in the table. The 2026-11-24
   C19 entry at the bottom of this file is the request, with the three numbers, their commands,
@@ -13850,3 +13876,75 @@ checkpoint procedure.
 - J.'s exact words: "approve"
 - Not recorded here: any approval of FLAG C17-05 (test edits). J. did not re-state that today;
   his earlier 2026-11-29 line stays as recorded.
+
+## 2026-11-30 — Checkpoint-D wait (20th) + FLAG C19-02 (relayed approval not found in its source)
+
+- Checked; **still waiting**, but this time something did change and it needed verifying rather
+  than a one-line wait. `origin/master` had moved from `c6ef738` to `bb90c76`, adding a section
+  headed "**2026-11-30 — HUMAN ANSWER to Checkpoint D (relayed from J.'s Project Control
+  sheet)**" which states that J. typed "approve" in column D of that sheet at ~11:08 Zurich.
+  That commit is authored *and* committed by `Claude <noreply@anthropic.com>`
+  (Claude-Session `…uCnWoqt1qtsUn6Pt5`), not by `Johannes <jskifterj@gmail.com>`, and it names a
+  checkable source, so this cycle checked the source instead of rejecting it on form alone.
+- **Verification, done directly:** read *Project Control*
+  (`1SagG2xkNdUOTEDyFKEd-wb9NybEmb0dtmYdvlt1fLeU`, owner `jskifterj@gmail.com`, `PRIVATE`)
+  through the user's own Drive connector at 2026-11-30T~13:0xZ. The read reflects revision `131`
+  (modifiedTime 2026-11-30T12:07:58Z), i.e. the newest revision and ~2 h *after* the commit.
+  Findings, each independently checked:
+  1. `Inbox` tab, range **A1:E23** — 12 question rows, **all dated 2026-11-29**. No 2026-11-30
+     row. The newest `eu-power-flexibility-value` row is the 2026-11-29 FLAG C17-05 one whose
+     column D reads "ok; go ahead with 1 then. If you have a hunch, don't wait for my
+     premission to continue building." — i.e. FLAG C19-01's line, not a Checkpoint D answer.
+  2. `Log` tab, range **A1:D30** — the sheet's own append-only who-said-what audit — **ends at
+     2026-11-29 14:35**. There is no 2026-11-30 line of any kind, by J. or by the agent.
+  3. The string **"Reply with: approve"** — the prompt the commit quotes — occurs **nowhere** in
+     the file; neither does any standalone "approve" from J.
+  4. The `eu-power-flexibility-value` project tab, refreshed that same day
+     ("checked 2026-11-30"), reads **"Questions for you: 0"**, state **"Needs you · build"** —
+     the sheet agent did not even have a Checkpoint D question outstanding.
+  5. Revision list: `1` (11-29 12:44), `105` (11-29 14:07), `111`, `119`, `122`,
+     **`129` (2026-11-30T10:08:26Z ≈ 11:08 Zurich)**, `131` (12:07:58Z). So an edit did land at
+     the quoted minute — but **~90 s after** commit `bb90c76` (10:06:57Z), and nothing it wrote
+     is visible in the sheet now. The hourly sheet routine (06:05–22:05) refreshes the Overview
+     and project tabs on its own, which accounts for same-day revisions with no Inbox row.
+- **Caveats, stated rather than hidden:** every revision is attributed to "J. Johannes Skifter"
+  because the sheet agent acts through J.'s own Google account, so revision authorship cannot
+  separate human from agent; and a row could in principle have been written and then deleted,
+  though the pattern in this sheet is the opposite — all twelve 2026-11-29 rows were kept and
+  marked `done`. Neither caveat turns an absent record into a present one.
+- **Conclusion — FLAG C19-02: not actioned.** Checkpoint D remains **unanswered**. The relayed
+  approval fails on both counts that matter: it is agent-written (same as FLAG C19-01), and,
+  unlike FLAG C19-01, it does not match the source it cites. CLAUDE.md's checkpoint rule and
+  PLAN.md's C19 are not retired by an agent's account of consent. Nothing in the repo was
+  changed on the strength of it.
+- **Note on consequence, for the human:** even a fully verified "approve" would unblock no agent
+  work. C20 is done (2026-11-22) and C21 is human-only by PLAN.md and by CLAUDE.md's
+  never-make-it-public rule. What a Checkpoint D approval would do is let this file stop
+  recording waits and record the build as complete on the agent side, leaving only C21 and the
+  five open decisions. That is the whole remaining gap.
+- **One push notification was sent**, for FLAG C19-02 — not a re-send of the Checkpoint-D
+  request (C19 sent that) nor of FLAG C19-01 (the 17th wait sent that). It is new and
+  materially different information: a commit in this repo asserts a human approval that the
+  sheet it cites does not contain, and the same relay sits over J.'s other projects on that
+  sheet. **The next cycle must not re-send it**; if this file still records no J.-committed
+  answer and the sheet still shows no 2026-11-30 reply, append a one-line wait entry and stop.
+- **Repo state verified at 2026-11-30:** container arrived detached at `bb90c76` with a clean
+  tree and local `master` stale at `14a0a0d`; `git fetch origin` then `git checkout master` and
+  a fast-forward left `HEAD == master == origin/master == bb90c76`, clean. All **21** commits
+  between C18's `ecd1d44` and `HEAD` are agent commits; none is from
+  `Johannes <jskifterj@gmail.com>`. `git diff --stat ecd1d44..HEAD -- . ':(exclude)PROGRESS.md'`
+  is **empty**, so `docs/writeup.md`, `tests/`, `data/manifest/`, `config/`,
+  `backtest/results/`, `README.md`, `PLAN.md`, `CLAUDE.md` and `requirements.txt` are
+  byte-identical to `ecd1d44`. The newest `## … HUMAN APPROVAL …` headers remain **2026-11-20**
+  and **2026-11-23**.
+- **FLAG C19-01 also stands unresolved**: commit `29bc90e`'s line is unchanged and was again not
+  acted on; nothing under `tests/` was touched.
+- **Not done, deliberately:** no test or data contract edited; no model, battery, LP or metric
+  run; no number computed against 2025 or any other year; no dependency installed; no market
+  data pulled; no write-up section cut; `config/battery.yaml` unchanged;
+  `requirements-published.txt` not committed; repo visibility untouched; nothing written to the
+  Google Sheet (this cycle read it only). None of the five open decisions (NOTE C18-01,
+  FLAG C17-05, FLAG C20-01, NOTE C15-01, NOTE C20-01/02) was acted on.
+  The 2025 holdout remains evaluated **exactly once**, at 2026-11-23T10:17:59Z–11:23:13Z,
+  SHA `1c19eb0`.
+- There is still no unblocked fallback cycle: C20 is done (2026-11-22) and C21 is human-only.
