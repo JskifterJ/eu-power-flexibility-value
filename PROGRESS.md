@@ -13779,3 +13779,33 @@ checkpoint procedure.
   arrived today cannot be honoured in the form it arrived in. The next cycle must **not** re-send
   it; if this file still records no J.-committed answer, append a one-line wait entry and stop.
 - There is still no unblocked fallback cycle: C20 is done (2026-11-22) and C21 is human-only.
+
+## 2026-11-30 — Checkpoint-D wait (18th)
+
+- Checked; still waiting, and this time nothing changed at all. "Next cycle to run" reads
+  **AWAITING HUMAN — CHECKPOINT D requested 2026-11-24**, and no human answer to it is recorded
+  (newest `## … HUMAN APPROVAL …` headers remain 2026-11-20 and 2026-11-23). Per the standing
+  instruction no new work was started and **no push notification was sent** — neither the
+  Checkpoint-D request (C19 sent it) nor FLAG C19-01 (the 17th wait sent that).
+- Verified at 2026-11-30T02:01Z: container arrived detached at `dfde3a3` with a clean tree and
+  local `master` stale at `14a0a0d`; `git fetch origin` brought the 4th–17th wait commits, after
+  which `master` was checked out and fast-forwarded, so `HEAD == master == origin/master ==
+  dfde3a3`, clean. All **19** commits between C18's `ecd1d44` and `HEAD` are agent commits
+  (`Claude <noreply@anthropic.com>`, author and committer); none is from `Johannes
+  <jskifterj@gmail.com>`. `git diff --stat ecd1d44..HEAD -- . ':(exclude)PROGRESS.md'` is
+  **empty**, so `docs/writeup.md`, `tests/`, `data/manifest/`, `config/`, `backtest/results/`,
+  `README.md`, `PLAN.md`, `CLAUDE.md` and `requirements.txt` are byte-identical to `ecd1d44`.
+  `backtest/results/c17_holdout_run_ledger.json` is untouched — still last written by `8de1f36`,
+  sha256 `2e08cb2e1bedf33c…c622d79`.
+- **FLAG C19-01 stands unresolved**: the agent-committed "approval" line in the FLAG C17-05
+  section (`29bc90e`) is unchanged and was again **not** acted on; nothing under `tests/` was
+  touched. It still needs J.'s own commit under a `## 2026-11-XX — HUMAN APPROVAL: FLAG C17-05
+  option 1 (J.)` header to be actionable, and it still does not answer Checkpoint D.
+- **Not done, deliberately:** no test or data contract edited; no model, battery, LP or metric
+  run; no number computed against 2025 or any other year; no dependency installed; no network
+  data pulled; no write-up section cut; `config/battery.yaml` unchanged;
+  `requirements-published.txt` not committed; repo visibility untouched. None of the five open
+  decisions (NOTE C18-01, FLAG C17-05, FLAG C20-01, NOTE C15-01, NOTE C20-01/02) was acted on.
+  The 2025 holdout remains evaluated **exactly once**, at 2026-11-23T10:17:59Z–11:23:13Z,
+  SHA `1c19eb0`.
+- There is still no unblocked fallback cycle: C20 is done (2026-11-22) and C21 is human-only.
