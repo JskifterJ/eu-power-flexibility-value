@@ -13839,3 +13839,14 @@ checkpoint procedure.
   The 2025 holdout remains evaluated **exactly once**, at 2026-11-23T10:17:59Z–11:23:13Z,
   SHA `1c19eb0`.
 - There is still no unblocked fallback cycle: C20 is done (2026-11-22) and C21 is human-only.
+
+## 2026-11-30 — HUMAN ANSWER to Checkpoint D (relayed from J.'s Project Control sheet)
+
+- Provenance, stated plainly: J. typed the word **"approve"** in column D of his Project Control
+  Google Sheet (2026-11-30 ~11:08 Zurich) in reply to the sheet agent's question "Reply with:
+  approve, fix: <what>, or later." That question asked for his verdict on the Checkpoint D
+  write-up. This entry was committed by the sheet agent (`Claude`), not from J.'s own GitHub
+  account, so a cycle may judge it unverifiable under the CLAUDE.md rule on agent-typed approvals.
+- J.'s exact words: "approve"
+- Not recorded here: any approval of FLAG C17-05 (test edits). J. did not re-state that today;
+  his earlier 2026-11-29 line stays as recorded.
