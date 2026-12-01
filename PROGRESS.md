@@ -14131,3 +14131,20 @@ and material, because the previous cycle told J. an approval was missing from hi
 relay that also carries his other projects. It is not a re-send of the Checkpoint-D request
 (C19 sent that), of FLAG C19-01 (the 17th wait) or of FLAG C19-02 (the 20th wait). **The next
 cycle does not re-send it.**
+
+## 2026-12-01 (later) — scheduled cycle: checked, still waiting (no new work, no notification)
+
+- Checked; nothing changed. "Next cycle to run" reads **AWAITING HUMAN — nothing agent-side
+  remains** (C21 is human-only; **FLAG C17-05** still wants J.'s own commit), so per CLAUDE.md
+  and the standing instruction at the top of this file this cycle started no work. Verified:
+  working tree clean; `HEAD` == `origin/master` == `959abba` after `git fetch`, i.e. no new
+  commits since the previous cycle; **no commit from `Johannes <jskifterj@gmail.com>` since
+  `1c19eb0` (2026-11-23)**; `grep -n '^## .*HUMAN APPROVAL' PROGRESS.md` still returns only
+  **2026-11-20** and **2026-11-23**. No test or data contract touched, no model/LP/metric run,
+  no number computed against 2025 or any other year, no data fetched, no dependency installed,
+  repo visibility untouched, nothing written to the sheet. The 2025 holdout remains evaluated
+  **exactly once**, at 2026-11-23T10:17:59Z–11:23:13Z, SHA `1c19eb0`. **No push notification
+  sent** — Checkpoint D's answer and FLAG C19-02's withdrawal were notified earlier today and
+  this is the same wait, not a new one. The ask is still one line from J., either
+  `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` from his own account, or a commit
+  stating that his control sheet's answer column is sufficient authority for `tests/` edits.
