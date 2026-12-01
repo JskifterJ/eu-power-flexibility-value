@@ -13948,3 +13948,37 @@ checkpoint procedure.
   The 2025 holdout remains evaluated **exactly once**, at 2026-11-23T10:17:59Z–11:23:13Z,
   SHA `1c19eb0`.
 - There is still no unblocked fallback cycle: C20 is done (2026-11-22) and C21 is human-only.
+
+## 2026-12-01 — Checkpoint-D wait (21st): verified unchanged, no new work started
+
+- Checked at 2026-12-01T02:02Z; **still waiting**, and nothing changed. Container arrived
+  detached at `610fb93` with a clean tree; `git fetch origin` left
+  `HEAD == origin/master == 610fb93` — the only commit since the 19th wait is still the 20th
+  wait's own (`610fb93`, FLAG C19-02). `git diff --stat ecd1d44..HEAD -- . ':(exclude)PROGRESS.md'`
+  is **empty**, so `docs/writeup.md`, `tests/`, `data/manifest/`, `config/`,
+  `backtest/results/`, `README.md`, `PLAN.md`, `CLAUDE.md` and `requirements.txt` remain
+  byte-identical to C18's `ecd1d44`. All 23 commits after `ecd1d44` are agent commits; none is
+  from `Johannes <jskifterj@gmail.com>`, and the newest `## … HUMAN APPROVAL …` headers are
+  still **2026-11-20** and **2026-11-23**.
+- **The cited source was re-checked, read-only, and is also unchanged.** *Project Control*
+  (`1SagG2xkNdUOTEDyFKEd-wb9NybEmb0dtmYdvlt1fLeU`) has `modifiedTime`
+  **2026-11-30T12:07:58.924Z** and a revision list ending at **`131`** — the same millisecond
+  and the same revision the 20th wait recorded ~13 h earlier. No edit has landed since, so
+  there is still no 2026-11-30-or-later Checkpoint D reply in the sheet, and FLAG C19-02's
+  finding stands as written. Only metadata and the revision list were read this time; the
+  content read is pointless while the etag is identical.
+- Incidental, not a flag: the sheet's own hourly refresh routine (previously 06:05–22:05, which
+  is what produced revisions `111`/`119`/`122`/`129`) has written nothing for ~14 h. Worth a
+  glance if J. expects that relay to be carrying these questions to him.
+- Per the standing instruction in this file's status block: **no push notification** this cycle.
+  Checkpoint D's request was sent by C19 (2026-11-24), FLAG C19-01 by the 17th wait (11-29) and
+  FLAG C19-02 by the 20th wait (11-30); none is re-sent.
+- **Not done, deliberately:** no test or data contract edited; no model, battery, LP or metric
+  run; no number computed against 2025 or any other year; no dependency installed; no market
+  data pulled; no write-up section cut; `config/battery.yaml` unchanged;
+  `requirements-published.txt` not committed; repo visibility untouched; nothing written to the
+  Google Sheet. None of the five open decisions (NOTE C18-01, FLAG C17-05, FLAG C20-01,
+  NOTE C15-01, NOTE C20-01/02) was acted on, and FLAG C19-01 / FLAG C19-02 were again not
+  actioned. The 2025 holdout remains evaluated **exactly once**, at
+  2026-11-23T10:17:59Z–11:23:13Z, SHA `1c19eb0`.
+- There is still no unblocked fallback cycle: C20 is done (2026-11-22) and C21 is human-only.
