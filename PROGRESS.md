@@ -14148,3 +14148,24 @@ cycle does not re-send it.**
   this is the same wait, not a new one. The ask is still one line from J., either
   `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` from his own account, or a commit
   stating that his control sheet's answer column is sufficient authority for `tests/` edits.
+
+## 2026-12-02 — scheduled cycle: checked, still waiting (no new work, no notification)
+
+- Checked; nothing changed. "Next cycle to run" still reads **AWAITING HUMAN — nothing
+  agent-side remains** (C21 is human-only; **FLAG C17-05** still wants J.'s own commit), so per
+  CLAUDE.md and the standing instruction at the top of this file this cycle started no work.
+  Verified: working tree clean; container arrived detached at `a08b83e` with local `master`
+  stale at `14a0a0d`, so `master` was fast-forwarded and `HEAD == master == origin/master ==
+  a08b83e` after `git fetch`, i.e. no commits beyond the previous cycle's own wait entry; **no
+  commit from `Johannes <jskifterj@gmail.com>` since `1c19eb0` (2026-11-23)**;
+  `grep -n '^## .*HUMAN APPROVAL' PROGRESS.md` still returns only **2026-11-20** and
+  **2026-11-23**; `git diff --name-only ecd1d44..HEAD` is still `PROGRESS.md` alone, and
+  `docs/writeup.md` and `tests/` are byte-identical to C18's `ecd1d44`. No test or data
+  contract touched, no model/LP/metric run, no number computed against 2025 or any other year,
+  no data fetched, no dependency installed, repo visibility untouched, nothing written to the
+  sheet. The 2025 holdout remains evaluated **exactly once**, at
+  2026-11-23T10:17:59Z–11:23:13Z, SHA `1c19eb0`. **No push notification sent** — this is the
+  same wait that was notified on 2026-12-01, not a new one. The ask is still one line from J.,
+  either `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` from his own account, or a
+  commit stating that his control sheet's answer column is sufficient authority for `tests/`
+  edits.
