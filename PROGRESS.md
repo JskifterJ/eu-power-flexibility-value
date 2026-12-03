@@ -14239,3 +14239,28 @@ cycle does not re-send it.**
   still one line from J., either `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)`
   from his own account, or a commit stating that his control sheet's answer column is sufficient
   authority for `tests/` edits.
+
+## 2026-12-03 (later) — scheduled cycle: checked, still waiting (no new work, no notification)
+
+- Checked; nothing changed. "Next cycle to run" still reads **AWAITING HUMAN — nothing
+  agent-side remains** (C21 is human-only; **FLAG C17-05** still wants J.'s own commit), so per
+  CLAUDE.md and the standing instruction at the top of this file this cycle started no work.
+  Verified at 2026-12-03T10:01Z: container arrived detached at `736d3c1` with local `master`
+  stale at `ba8eb07`; `git fetch origin` brought only the two previous cycles' own wait commits
+  (`bd70a0c`, `736d3c1`), so `master` was fast-forwarded and `HEAD == master == origin/master ==
+  736d3c1`. Working tree clean. **No commit from `Johannes <jskifterj@gmail.com>` since
+  `1c19eb0` (2026-11-23)** — all 35 commits in `1c19eb0..origin/master` are `Claude
+  <noreply@anthropic.com>`; `grep -n '^## .*HUMAN APPROVAL' PROGRESS.md` still returns only
+  **2026-11-20** and **2026-11-23**; `git diff --name-only ecd1d44..HEAD` is `PROGRESS.md`
+  alone and `git diff --stat ecd1d44..HEAD -- . ':(exclude)PROGRESS.md'` is **empty**, so
+  `docs/writeup.md`, `tests/`, `data/manifest/`, `config/`, `backtest/results/`, `README.md`,
+  `PLAN.md`, `CLAUDE.md` and `requirements.txt` remain byte-identical to C18's `ecd1d44`.
+  `backtest/results/c17_holdout_run_ledger.json` is untouched — still last written by `8de1f36`,
+  sha256 `2e08cb2e1bedf33c…`. No test or data contract touched, no model/LP/metric run, no
+  number computed against 2025 or any other year, no data fetched, no dependency installed,
+  repo visibility untouched, nothing written to the sheet. The 2025 holdout remains evaluated
+  **exactly once**, at 2026-11-23T10:17:59Z–11:23:13Z, SHA `1c19eb0`. **No push notification
+  sent** — this is the same wait that was notified on 2026-12-01, not a new one. The ask is
+  still one line from J., either `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)`
+  from his own account, or a commit stating that his control sheet's answer column is sufficient
+  authority for `tests/` edits.
