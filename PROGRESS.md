@@ -14288,3 +14288,25 @@ cycle does not re-send it.**
   `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` from his own GitHub account, or a
   commit stating that his control sheet's answer column is sufficient authority for `tests/`
   edits.
+
+## 2026-12-04 — scheduled cycle: checked, still waiting (no new work, no notification)
+
+- **Still AWAITING HUMAN; nothing agent-side remains.** Verified at 2026-12-04T02:01Z:
+  `HEAD == master == origin/master == ee4bf1d`, `git fetch origin` brought nothing new, working
+  tree clean. **No commit from `Johannes <jskifterj@gmail.com>` since `1c19eb0` (2026-11-23)** —
+  all 37 commits in `1c19eb0..origin/master` are `Claude <noreply@anthropic.com>`;
+  `grep -n '^## .*HUMAN APPROVAL' PROGRESS.md` still returns only **2026-11-20** and
+  **2026-11-23**. `git diff --name-only ecd1d44..HEAD` is `PROGRESS.md` alone and
+  `git diff --stat ecd1d44..HEAD -- . ':(exclude)PROGRESS.md'` is **empty**, so `docs/writeup.md`,
+  `tests/`, `data/manifest/`, `config/`, `backtest/results/`, `README.md`, `PLAN.md`, `CLAUDE.md`
+  and `requirements.txt` remain byte-identical to C18's `ecd1d44`.
+  `backtest/results/c17_holdout_run_ledger.json` is untouched — still last written by `8de1f36`,
+  sha256 `2e08cb2e1bedf33c…`. No test or data contract touched, no model/LP/metric run, no number
+  computed against 2025 or any other year, no data fetched, no dependency installed, repo
+  visibility untouched. The control sheet was **not** read this cycle: the bar this file sets for
+  a `tests/` edit is a commit from J.'s own account, which no sheet row can supply. The 2025
+  holdout remains evaluated **exactly once**, at 2026-11-23T10:17:59Z–11:23:13Z, SHA `1c19eb0`.
+  **No push notification sent** — same wait as was notified on 2026-12-01. The ask is unchanged:
+  one line from J., either `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` from his
+  own GitHub account, or a commit stating that his control sheet's answer column is sufficient
+  authority for `tests/` edits.
