@@ -14669,3 +14669,29 @@ cycle does not re-send it.**
   notified on 2026-12-01. Still wanted: one commit from J.'s own account, either
   `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
   sheet's answer column is sufficient authority for `tests/` edits.
+
+## 2026-12-09 (18:05Z) — scheduled cycle: checked, still waiting (no new work, no notification)
+
+- Checked at 2026-12-09T18:05Z; nothing changed. "Next cycle to run" still reads **AWAITING
+  HUMAN — nothing agent-side remains**; C21 is human-only and **FLAG C17-05 still wants J.'s own
+  commit**, so no cycle was executed. Container arrived with a detached `HEAD` at `3c84215` (the
+  10:00Z wait commit) while the local `master` ref lagged at `7bff38d`; `git fetch origin`
+  fast-forwarded `origin/master` to `3c84215`, so `HEAD == origin/master == 3c84215` and the lag
+  was a clone artefact, not a divergence. Tree clean, nothing new upstream. The clone is shallow
+  (50 commits, oldest `ecd1d44`, 2026-11-23) and **every** commit in it is
+  `Claude <noreply@anthropic.com>` — no commit from `Johannes <jskifterj@gmail.com>`, and
+  `grep -n '^## .*HUMAN APPROVAL' PROGRESS.md` still matches only 2026-11-20 (line 12213) and
+  2026-11-23 (line 12929). `git diff --name-only ecd1d44..HEAD` is `PROGRESS.md` alone and the
+  same diff excluding `PROGRESS.md` is empty, so `docs/writeup.md`, `tests/`, `data/manifest/`,
+  `config/`, `backtest/results/`, `README.md`, `PLAN.md`, `CLAUDE.md` and `requirements.txt`
+  remain byte-identical to C18's `ecd1d44`. Holdout ledger untouched (sha256
+  `2e08cb2e1bedf33c…`, unchanged; this clone's depth attributes its last write to the boundary
+  commit `ecd1d44` rather than `8de1f36` — a clone-depth artefact, not a change). No test or data
+  contract touched, nothing run, no number computed against 2025 or any other year, no data
+  fetched, no dependency installed, repo visibility untouched. The control sheet was **not** read
+  this cycle: the bar this file sets for a `tests/` edit is a commit from J.'s own account, which
+  no sheet row can supply. 2025 holdout still evaluated **exactly once**
+  (2026-11-23T10:17:59Z–11:23:13Z, `1c19eb0`). **No push notification** — same wait as was
+  notified on 2026-12-01. Still wanted: one commit from J.'s own account, either
+  `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
+  sheet's answer column is sufficient authority for `tests/` edits.
