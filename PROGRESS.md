@@ -14761,3 +14761,29 @@ cycle does not re-send it.**
   checks out a detached HEAD, and the last two wait commits left `master` at `7bff38d`). It was
   fast-forwarded onto `origin/master` before committing — no history rewritten, no commit
   dropped.
+
+## 2026-12-11 (02:00Z) — scheduled cycle: checked, still waiting (no new work, no notification)
+
+- Checked at 2026-12-11T02:00Z; nothing changed, no cycle executed. "Next cycle to run" still
+  reads **AWAITING HUMAN — nothing agent-side remains** (C21 is human-only; **FLAG C17-05 still
+  wants J.'s own commit**). Verified: tree clean; container arrived detached at `55dc5a6` with
+  the local `master` ref stale at `7bff38d`, and `git fetch origin` fast-forwarded
+  `origin/master` to `55dc5a6` (the 2026-12-10 18:01Z wait commit), so
+  `HEAD == master == origin/master == 55dc5a6` and the lag was a clone artefact, not a
+  divergence; nothing new upstream. All 50 commits in this shallow clone (oldest `14a0a0d`,
+  2026-11-25) are `Claude <noreply@anthropic.com>`, none from
+  `Johannes <jskifterj@gmail.com>`; `grep -n '^## .*HUMAN APPROVAL' PROGRESS.md` still matches
+  only 2026-11-20 (line 12213) and 2026-11-23 (line 12929); `git diff --name-only ecd1d44..HEAD`
+  is `PROGRESS.md` alone and the same diff excluding `PROGRESS.md` is empty, so
+  `docs/writeup.md`, `tests/`, `data/manifest/`, `config/`, `backtest/results/`, `README.md`,
+  `PLAN.md`, `CLAUDE.md` and `requirements.txt` remain byte-identical to C18's `ecd1d44`;
+  holdout ledger `backtest/results/c17_holdout_run_ledger.json` sha256 `2e08cb2e1bedf33c…`
+  unchanged, and 2025 is still evaluated **exactly once**
+  (2026-11-23T10:17:59Z–11:23:13Z, `1c19eb0`). CLAUDE.md and PLAN.md re-read in full: C21 is the
+  human-only Checkpoint E, so there is still no unblocked agent cycle. Nothing run, no number
+  computed against 2025 or any other year, no data fetched, no dependency installed, no test or
+  data contract touched, repo visibility untouched, control sheet not read (no sheet row can meet
+  the bar this file sets for a `tests/` edit). **No push notification** — same wait as was
+  notified on 2026-12-01. Still wanted: one commit from J.'s own account, either
+  `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
+  sheet's answer column is sufficient authority for `tests/` edits.
