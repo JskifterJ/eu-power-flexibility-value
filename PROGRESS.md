@@ -14974,3 +14974,31 @@ cycle does not re-send it.**
   **No push notification** — same wait as was notified on 2026-12-01. Still wanted: one commit
   from J.'s own account, either `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a
   statement that his control sheet's answer column is sufficient authority for `tests/` edits.
+
+## 2026-12-13 18:00Z — wait cycle (no work): still AWAITING HUMAN
+
+- Scheduled cycle fired; **no cycle run**, because "Next cycle to run" at the top of this file
+  still reads **AWAITING HUMAN — nothing agent-side remains** (C21 is the human-only Checkpoint E;
+  **FLAG C17-05 still wants J.'s own commit**). Verified: working tree clean; container arrived
+  detached at `a135ea3` with the local `master` ref stale at `1ed186f` (confirmed an ancestor of
+  `HEAD`, so the same clone artefact as every prior wait cycle rather than a divergence —
+  fast-forwarded before committing, no history rewritten and no commit dropped);
+  `git fetch origin master` returned `origin/master` = `a135ea3`, which is this clone's own `HEAD`
+  and is the 2026-12-13 10:00Z wait commit, so nothing new upstream. Every commit in this shallow
+  clone is `Claude <noreply@anthropic.com>`, none from `Johannes <jskifterj@gmail.com>`;
+  `grep -n '^## .*HUMAN APPROVAL' PROGRESS.md` still matches only 2026-11-20 (line 12213) and
+  2026-11-23 (line 12929). C18's `ecd1d44` has aged out of this shallow clone, so the equivalent
+  check was run against the oldest commit present, `5173fbe`: `git diff --name-only 5173fbe..HEAD`
+  is `PROGRESS.md` alone and the same diff excluding `PROGRESS.md` is empty, so `docs/writeup.md`,
+  `tests/`, `data/manifest/`, `config/`, `backtest/results/`, `README.md`, `PLAN.md`, `CLAUDE.md`
+  and `requirements.txt` are byte-identical to every prior wait cycle's state and thus to
+  `ecd1d44`. Holdout ledger `backtest/results/c17_holdout_run_ledger.json` sha256
+  `2e08cb2e1bedf33c…` unchanged, and 2025 is still evaluated **exactly once**
+  (2026-11-23T10:17:59Z–11:23:13Z, `1c19eb0`). CLAUDE.md and PLAN.md re-read in full: there is
+  still no unblocked agent cycle. Nothing run, no number computed against 2025 or any other year,
+  no data fetched, no dependency installed, no test or data contract touched, repo visibility
+  untouched, control sheet not read (no sheet row can meet the bar this file sets for a `tests/`
+  edit). **No push notification** — same wait as was notified on 2026-12-01. Still wanted: one
+  commit from J.'s own account, either
+  `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
+  sheet's answer column is sufficient authority for `tests/` edits.
