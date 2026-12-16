@@ -15179,3 +15179,13 @@ cycle does not re-send it.**
   Still wanted: one commit from J.'s own account, either
   `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
   sheet's answer column is sufficient authority for `tests/` edits.
+- **Container quirk noted (no project impact):** this session's clone came up with a **detached
+  HEAD** at `origin/master` (`f561744`) while the local `master` branch ref was stale at `679a090`
+  (the 2026-12-14 02:00Z commit, 6 behind). The wait commit therefore landed on the detached HEAD,
+  and `git push -u origin master` was rejected as *non-fast-forward* — it was pushing the stale
+  local branch, **not** a sign of anything new upstream: `git ls-remote origin master` and
+  `gh api .../git/ref/heads/master` both independently confirmed the remote tip was still
+  `f561744`, my own parent. Fixed by fast-forwarding local `master` onto the new commit
+  (`679a090` verified an ancestor first — fast-forward, no history rewrite, no force-push) and
+  pushing again: `f561744..f21f26d`. A later cycle seeing this rejection should check the real
+  remote tip and `git branch -vv` before concluding the human has pushed something.
