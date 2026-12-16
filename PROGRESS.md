@@ -15189,3 +15189,29 @@ cycle does not re-send it.**
   (`679a090` verified an ancestor first — fast-forward, no history rewrite, no force-push) and
   pushing again: `f561744..f21f26d`. A later cycle seeing this rejection should check the real
   remote tip and `git branch -vv` before concluding the human has pushed something.
+
+## 2026-12-16 18:00Z — wait cycle (no work): still AWAITING HUMAN
+
+- Checked at 2026-12-16T18:00Z; nothing changed, no cycle run. "Next cycle to run" still reads
+  **AWAITING HUMAN — nothing agent-side remains** (C21 is the human-only Checkpoint E; **FLAG
+  C17-05 still wants J.'s own commit**). Verified: working tree clean; this session's clone came
+  up **on `master`, not detached**, with `master` = `origin/master` = HEAD = `c1891ae` (the
+  2026-12-16 10:00Z container-quirk note), and `git fetch origin` plus `git ls-remote origin
+  master` both give `c1891ae`, so nothing new upstream. All 50 commits reachable in this
+  (shallow) clone are `Claude <noreply@anthropic.com>`, none from
+  `Johannes <jskifterj@gmail.com>`; `^## .*HUMAN APPROVAL` still matches only 2026-11-20
+  (line 12213) and 2026-11-23 (line 12929). `git diff --name-only bb90c76..HEAD` is
+  `PROGRESS.md` alone and the same diff excluding `PROGRESS.md` is empty, so `docs/writeup.md`,
+  `tests/`, `data/manifest/`, `config/`, `backtest/results/`, `README.md`, `PLAN.md`,
+  `CLAUDE.md` and `requirements.txt` are byte-identical to every prior wait cycle's state.
+  (`cb6a3c1` and `ecd1d44` are not local revisions in this shallow clone — the oldest reachable
+  commit is `bb90c76` — so the comparison is anchored there instead; it covers every commit this
+  clone can see.) Holdout ledger `backtest/results/c17_holdout_run_ledger.json` sha256
+  `2e08cb2e1bedf33c3aa2b4f8dea0c305e579aa1898549aac0f7e0d923c622d79` unchanged; 2025 still
+  evaluated **exactly once** (2026-11-23T10:17:59Z–11:23:13Z, `1c19eb0`).
+  CLAUDE.md and PLAN.md re-read in full. Nothing run, no number computed against any year, no data
+  fetched, no dependency installed, no test or data contract touched, repo visibility untouched,
+  control sheet not read. **No push notification** — same wait as was notified on 2026-12-01.
+  Still wanted: one commit from J.'s own account, either
+  `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
+  sheet's answer column is sufficient authority for `tests/` edits.
