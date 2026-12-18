@@ -15325,3 +15325,32 @@ cycle does not re-send it.**
   cycle's own 2026-12-17 18:00Z commit, **not** anything new upstream. Fixed before committing by
   checking out `master` and fast-forwarding onto `c1a96bd` (`c1891ae` verified an ancestor first
   — no history rewrite, no force-push).
+
+## 2026-12-18 10:00Z — wait cycle (no work): still AWAITING HUMAN
+
+- Checked at 2026-12-18T10:00Z; nothing changed, no cycle run. "Next cycle to run" still reads
+  **AWAITING HUMAN — nothing agent-side remains** (C21 is the human-only Checkpoint E; **FLAG
+  C17-05 still wants J.'s own commit**). Verified: working tree clean; all 50 commits reachable in
+  this clone are `Claude <noreply@anthropic.com>`, none from `Johannes <jskifterj@gmail.com>`;
+  `^## .*HUMAN APPROVAL` still matches only 2026-11-20 (line 12213) and 2026-11-23 (line 12929).
+  `git diff --name-only bb90c76..HEAD` is `PROGRESS.md` alone and the same diff excluding
+  `PROGRESS.md` is empty, so `docs/writeup.md`, `tests/`, `data/manifest/`, `config/`,
+  `backtest/results/`, `README.md`, `PLAN.md`, `CLAUDE.md` and `requirements.txt` are
+  byte-identical to every prior wait cycle's state. Holdout ledger
+  `backtest/results/c17_holdout_run_ledger.json` sha256
+  `2e08cb2e1bedf33c3aa2b4f8dea0c305e579aa1898549aac0f7e0d923c622d79` unchanged; 2025 still
+  evaluated **exactly once** (2026-11-23T10:17:59Z–11:23:13Z, `1c19eb0`).
+  CLAUDE.md and PLAN.md re-read in full. Nothing run, no number computed against any year, no data
+  fetched, no dependency installed, no test or data contract touched, repo visibility untouched,
+  control sheet not read. **No push notification** — same wait as was notified on 2026-12-01.
+  Still wanted: one commit from J.'s own account, either
+  `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
+  sheet's answer column is sufficient authority for `tests/` edits.
+- **Container quirk again (no project impact):** the clone came up **detached** at
+  `origin/master`/`fda08bf` with local `master` stale **five** behind at `c1891ae`.
+  `git fetch origin` reported `c1891ae..fda08bf` and `git ls-remote origin master` gives
+  `fda08bf` — the previous cycle's own 2026-12-18 02:00Z commit, **not** anything new upstream.
+  Fixed before committing by checking out `master` and fast-forwarding onto `fda08bf` (`c1891ae`
+  verified an ancestor first — no history rewrite, no force-push). Oldest reachable commit in this
+  clone is `5498749`; `bb90c76` is still reachable, so the diff anchor above is unchanged and
+  comparable to prior entries.
