@@ -15439,3 +15439,28 @@ cycle does not re-send it.**
   fast-forwarding onto `f1b4408` (`f1609e7` verified an ancestor first — no history rewrite, no
   force-push). The clone is still shallow (grafts at `bd70a0c` and `736d3c1`), so `bd70a0c` remains
   the diff anchor; nothing was deepened or re-fetched to work around it.
+
+- Checked at 2026-12-19T18:00Z; nothing changed, no cycle run. "Next cycle to run" still reads
+  **AWAITING HUMAN — nothing agent-side remains** (C21 is the human-only Checkpoint E; **FLAG
+  C17-05 still wants J.'s own commit**). Verified: `git ls-remote origin master` = `99a90cb`, the
+  previous cycle's own 2026-12-19 10:00Z commit — nothing new upstream; all 50 commits reachable
+  in this clone are `Claude <noreply@anthropic.com>`, none from `Johannes <jskifterj@gmail.com>`;
+  `^## .*HUMAN APPROVAL` still matches only 2026-11-20 (line 12213) and 2026-11-23 (line 12929).
+  `git diff --name-only bd70a0c..HEAD` is **`PROGRESS.md`** alone and the same diff excluding
+  `PROGRESS.md` is **empty**, so `docs/writeup.md`, `tests/`, `data/manifest/`, `config/`,
+  `backtest/results/`, `README.md`, `PLAN.md`, `CLAUDE.md` and `requirements.txt` are
+  byte-identical to the 2026-12-02 18:02Z state and to every wait cycle since. Holdout ledger
+  `backtest/results/c17_holdout_run_ledger.json` sha256
+  `2e08cb2e1bedf33c3aa2b4f8dea0c305e579aa1898549aac0f7e0d923c622d79` unchanged; 2025 still
+  evaluated **exactly once** (2026-11-23T10:17:59Z–11:23:13Z, `1c19eb0`).
+  CLAUDE.md and PLAN.md re-read in full. Nothing run, no number computed against any year, no data
+  fetched, no dependency installed, no test or data contract touched, repo visibility untouched,
+  control sheet not read. **No push notification** — same wait as was notified on 2026-12-01.
+  Still wanted: one commit from J.'s own account, either
+  `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
+  sheet's answer column is sufficient authority for `tests/` edits.
+- **Container quirk again (no project impact):** the clone came up **detached** at `99a90cb` with
+  local `master` stale at `f1609e7`. Fixed before committing by checking out `master` and
+  fast-forwarding onto `99a90cb` (verified `master` was an ancestor of `HEAD` first — no history
+  rewrite, no force-push). The clone is still shallow (grafts at `bd70a0c` and `736d3c1`), so
+  `bd70a0c` remains the diff anchor; nothing was deepened or re-fetched to work around it.
