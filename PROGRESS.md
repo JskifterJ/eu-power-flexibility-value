@@ -15382,3 +15382,33 @@ cycle does not re-send it.**
   checking out `master` and fast-forwarding onto `2e67c7b` (`c1891ae` verified an ancestor first —
   no history rewrite, no force-push). `bb90c76` is still reachable, so the diff anchor above is
   unchanged and comparable to prior entries.
+
+## 2026-12-19 02:00Z — wait cycle (no work): still AWAITING HUMAN
+
+- Checked at 2026-12-19T02:00Z; nothing changed, no cycle run. "Next cycle to run" still reads
+  **AWAITING HUMAN — nothing agent-side remains** (C21 is the human-only Checkpoint E; **FLAG
+  C17-05 still wants J.'s own commit**). Verified: clone came up on `master`, working tree clean,
+  `HEAD` = `origin/master` = `git ls-remote origin master` = `f1609e7` (the previous cycle's own
+  2026-12-18 18:00Z commit — nothing new upstream, no container quirk this time); all 50 commits
+  reachable in this clone are `Claude <noreply@anthropic.com>`, none from
+  `Johannes <jskifterj@gmail.com>`; `^## .*HUMAN APPROVAL` still matches only 2026-11-20
+  (line 12213) and 2026-11-23 (line 12929). Holdout ledger
+  `backtest/results/c17_holdout_run_ledger.json` sha256
+  `2e08cb2e1bedf33c3aa2b4f8dea0c305e579aa1898549aac0f7e0d923c622d79` unchanged; 2025 still
+  evaluated **exactly once** (2026-11-23T10:17:59Z–11:23:13Z, `1c19eb0`).
+  CLAUDE.md and PLAN.md re-read in full. Nothing run, no number computed against any year, no data
+  fetched, no dependency installed, no test or data contract touched, repo visibility untouched,
+  control sheet not read. **No push notification** — same wait as was notified on 2026-12-01.
+  Still wanted: one commit from J.'s own account, either
+  `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
+  sheet's answer column is sufficient authority for `tests/` edits.
+- **Diff anchor moved (no project impact):** this clone is **shallow** (grafted at `bd70a0c`,
+  2026-12-02), so the `bb90c76` anchor used by prior wait entries is no longer a valid object
+  here and `git diff bb90c76..HEAD` fails. Substituted the oldest reachable commit as the anchor:
+  `git diff --name-only bd70a0c..HEAD` is **`PROGRESS.md` alone**, and the same diff excluding
+  `PROGRESS.md` is **empty** — so `docs/writeup.md`, `tests/`, `data/manifest/`, `config/`,
+  `backtest/results/`, `README.md`, `PLAN.md`, `CLAUDE.md` and `requirements.txt` are
+  byte-identical to the 2026-12-02 18:02Z state and to every wait cycle since. This is a weaker
+  anchor only in reach (17 days instead of ~4 weeks), not in what it proves about the current
+  tree; the ledger hash above independently pins the holdout artefacts further back. Nothing was
+  deepened or re-fetched to work around it.
