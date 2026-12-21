@@ -15576,3 +15576,36 @@ cycle does not re-send it.**
   `ab4df22` (the second graft id differs again from earlier cycles' `6d8cb70` / `736d3c1`; it is a
   per-clone artefact of the shallow fetch, not a history change — the diff-anchor commit `bd70a0c`
   is identical and the tree comparison above is unaffected). Nothing was deepened or re-fetched.
+
+## 2026-12-21 10:00Z — wait cycle (no work): still AWAITING HUMAN
+
+- Checked at 2026-12-21T10:00Z; nothing changed, no cycle run. "Next cycle to run" still reads
+  **AWAITING HUMAN — nothing agent-side remains** (C21 is the human-only Checkpoint E; **FLAG
+  C17-05 still wants J.'s own commit**). Verified: `git ls-remote origin master` = `36541cf`, the
+  previous cycle's own 2026-12-21 02:00Z commit — nothing new upstream; all 50 commits reachable
+  in this clone are `Claude <noreply@anthropic.com>`, none from `Johannes <jskifterj@gmail.com>`;
+  `^## .*HUMAN APPROVAL` still matches only 2026-11-20 (line 12213) and 2026-11-23 (line 12929).
+  **Anchor note:** this container's shallow clone is grafted at a single commit, `519dfa7`
+  (the 2026-12-05 02:01Z wait commit), so earlier cycles' diff anchor `bd70a0c` is *not a valid
+  object name* here. Used `519dfa7` instead: `git diff --name-only 519dfa7..HEAD` is
+  **`PROGRESS.md`** alone, the same diff excluding `PROGRESS.md` is **empty**, and
+  `git diff-tree` on each of the 49 commits in that range shows every one touching `PROGRESS.md`
+  and nothing else. Chained against the previous cycles' own identical checks back to the
+  2026-12-02 18:02Z state, `docs/writeup.md`, `tests/`, `data/manifest/`, `config/`,
+  `backtest/results/`, `README.md`, `PLAN.md`, `CLAUDE.md` and `requirements.txt` are unchanged;
+  the working tree is clean. Independent of the graft, the holdout ledger
+  `backtest/results/c17_holdout_run_ledger.json` sha256 is
+  `2e08cb2e1bedf33c3aa2b4f8dea0c305e579aa1898549aac0f7e0d923c622d79`, byte-identical to every
+  previous cycle's recorded value; 2025 still evaluated **exactly once**
+  (2026-11-23T10:17:59Z–11:23:13Z, `1c19eb0`).
+  CLAUDE.md and PLAN.md re-read in full. Nothing run, no number computed against any year, no data
+  fetched, no dependency installed, no test or data contract touched, repo visibility untouched
+  (checked read-only: still `public`, i.e. **FLAG C-E-01** unchanged, not newly caused by this
+  cycle), control sheet not read. **No push notification** — same wait as was notified on
+  2026-12-01.
+  Still wanted: one commit from J.'s own account, either
+  `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
+  sheet's answer column is sufficient authority for `tests/` edits.
+- **Container quirk — absent this time:** unlike the last several cycles the clone came up
+  **on `master`, not detached**, with `HEAD` = `master` = `origin/master` = `36541cf`. No
+  checkout or fast-forward was needed before committing. Nothing was deepened or re-fetched.
