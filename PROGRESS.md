@@ -16264,3 +16264,31 @@ cycle does not re-send it.**
   fast-forwarding onto `e7fa7a2` (verified `4e5e783` was an ancestor first — no history rewrite,
   no force-push; the fast-forward touched `PROGRESS.md` alone). Nothing was deepened or
   re-fetched.
+
+## 2026-12-28 18:00Z — wait cycle (no work): still AWAITING HUMAN
+
+- Checked at 2026-12-28T18:00Z; nothing changed, no cycle run. `CLAUDE.md` and `PLAN.md` re-read
+  in full; "Next cycle to run" still reads **AWAITING HUMAN — nothing agent-side remains** (C21 is
+  the human-only Checkpoint E; **FLAG C17-05 still wants J.'s own commit**), so per the routine's
+  step 3 this cycle did no new work. Verified: `git ls-remote --heads origin` shows exactly one
+  branch, `master` = `2ebc4ce`, the previous cycle's own 2026-12-28 10:00Z commit — nothing new
+  upstream; `git log --author=jskifterj` is empty; the newest `^## .*HUMAN APPROVAL` headers are
+  still **2026-11-20** (line 12213) and **2026-11-23** (line 12929), neither of which is FLAG
+  C17-05. Per-commit `git diff-tree` over all reachable commits yields exactly one distinct path,
+  **`PROGRESS.md`** (grafts this clone: `1ed186f`, `49816d3` — again a different pair, the known
+  per-clone shallow-fetch artefact, not a history change); working tree clean. Holdout ledger
+  `backtest/results/c17_holdout_run_ledger.json` sha256 is
+  `2e08cb2e1bedf33c3aa2b4f8dea0c305e579aa1898549aac0f7e0d923c622d79`, byte-identical to every
+  previous cycle's recorded value; 2025 still evaluated **exactly once**
+  (2026-11-23T10:17:59Z–11:23:13Z, `1c19eb0`). Nothing run, no number computed against any year,
+  no data fetched, no dependency installed, no `tests/` or data-contract file touched, repo
+  visibility untouched (**FLAG C-E-01** stands as previously recorded), control sheet not read.
+  **No push notification** — same wait as was notified on 2026-12-01.
+  Still wanted: one commit from J.'s own account, either
+  `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
+  sheet's answer column is sufficient authority for `tests/` edits.
+- **Container quirk again (no project impact):** the clone came up **detached** at `2ebc4ce` with
+  local `master` stale at `4e5e783`. Fixed before committing by checking out `master` and
+  fast-forwarding onto `2ebc4ce` (verified `4e5e783` was an ancestor first — no history rewrite,
+  no force-push; the fast-forward touched `PROGRESS.md` alone). Nothing was deepened or
+  re-fetched.
