@@ -16498,3 +16498,32 @@ cycle does not re-send it.**
   fast-forwarding onto `0e11a20` (verified `b120a48` was an ancestor first — no history rewrite,
   no force-push; the fast-forward touched `PROGRESS.md` alone). Nothing was deepened or
   re-fetched.
+
+## 2026-12-31 10:00Z — wait cycle (no work): still AWAITING HUMAN
+
+- Checked at 2026-12-31T10:00Z; nothing changed, no cycle run. `CLAUDE.md` and `PLAN.md` re-read
+  in full; "Next cycle to run" still reads **AWAITING HUMAN — nothing agent-side remains** (C21 is
+  the human-only Checkpoint E; **FLAG C17-05 still wants J.'s own commit**), so per the routine's
+  step 3 this cycle did no new work. Verified: `git ls-remote --heads origin` shows exactly one
+  branch, `master` = `95c6c99`, the previous cycle's own 2026-12-31 02:00Z commit — nothing new
+  upstream; `git log --author=jskifterj` is empty and all 50 reachable commits are authored
+  `Claude <noreply@anthropic.com>`; the newest `^## .*HUMAN APPROVAL` headers are still
+  **2026-11-20** (line 12213) and **2026-11-23** (line 12929), `grep -c '^## .*C17-05'` is **0**
+  and `grep -c '^## .*HUMAN APPROVAL.*Checkpoint'` is **0**, so FLAG C17-05 remains unapproved by
+  J.'s own commit. Working tree clean (0 porcelain entries).
+  Holdout ledger `backtest/results/c17_holdout_run_ledger.json` sha256 is
+  `2e08cb2e1bedf33c3aa2b4f8dea0c305e579aa1898549aac0f7e0d923c622d79`, byte-identical to every
+  previous cycle's recorded value; 2025 still evaluated **exactly once**
+  (2026-11-23T10:17:59Z–11:23:13Z, `1c19eb0`). Nothing run, no number computed against any year,
+  no data fetched, no dependency installed, no `tests/` or data-contract file touched, repo
+  visibility untouched (**FLAG C-E-01** stands as previously recorded), control sheet not read.
+  `ENTSOE_API_KEY` was not read or used — no remaining cycle needs it.
+  **No push notification** — same wait as was notified on 2026-12-01.
+  Still wanted: one commit from J.'s own account, either
+  `## 2026-12-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
+  sheet's answer column is sufficient authority for `tests/` edits.
+- **Container quirk again (no project impact):** the clone came up **detached** at `95c6c99` with
+  local `master` stale at `b120a48`. Fixed before committing by checking out `master` and
+  fast-forwarding onto `95c6c99` (verified `b120a48` was an ancestor first — no history rewrite,
+  no force-push; the fast-forward touched `PROGRESS.md` alone). Nothing was deepened or
+  re-fetched.
