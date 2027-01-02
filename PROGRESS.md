@@ -16720,3 +16720,33 @@ cycle does not re-send it.**
   the only file touched. Nothing deepened or re-fetched.
 - **~36th consecutive wait cycle.** No agent-side work is unblocked by waiting longer; whether the
   schedule keeps firing is J.'s call, not something this file asks to change.
+
+## 2027-01-02 18:00Z — wait cycle (no work): still AWAITING HUMAN
+
+- Checked at 2027-01-02T18:00Z; **nothing changed, no cycle run.** `CLAUDE.md` and `PLAN.md`
+  re-read in full; "Next cycle to run" still reads **AWAITING HUMAN — nothing agent-side remains**
+  (C21 is the human-only Checkpoint E; **FLAG C17-05 still wants J.'s own commit**), so per the
+  routine's step 3 this cycle did no new work and sent **no push notification** (same wait as was
+  notified on 2026-12-01).
+- Verified unchanged: `git ls-remote --heads origin` shows one branch, `master` = `7905161`, the
+  previous cycle's own 2027-01-02 10:00Z commit — nothing new upstream; `git log
+  --author=jskifterj` is empty across all reachable commits; newest `^## .*HUMAN APPROVAL`
+  headers are still **2026-11-20** and **2026-11-23**; `grep -c '^## .*C17-05'` = **0** and
+  `grep -c '^## .*HUMAN APPROVAL.*Checkpoint'` = **0**; working tree clean (0 porcelain entries).
+  Holdout ledger `backtest/results/c17_holdout_run_ledger.json` sha256 is
+  `2e08cb2e1bedf33c3aa2b4f8dea0c305e579aa1898549aac0f7e0d923c622d79`, byte-identical to every
+  previous cycle's recorded value; 2025 still evaluated **exactly once**
+  (2026-11-23T10:17:59Z–11:23:13Z, `1c19eb0`). Nothing run, no number computed against any year,
+  no data fetched, no dependency installed, no `tests/` or data-contract file touched, repo
+  visibility untouched (**FLAG C-E-01** stands as recorded), control sheet not read,
+  `ENTSOE_API_KEY` not read or used.
+- **Still wanted (unchanged):** one commit from J.'s own account — either
+  `## 2027-01-XX — HUMAN APPROVAL: FLAG C17-05 option 1 (J.)` or a statement that his control
+  sheet's answer column is sufficient authority for `tests/` edits. Also open: FLAG C20-01,
+  NOTE C15-01, NOTE C20-01, NOTE C20-02, FLAG C-E-01.
+- **Container quirk again (no project impact):** the clone came up detached at `7905161` with
+  local `master` stale at `d16598f`; fixed by checking out `master` and fast-forwarding onto
+  `7905161` after verifying `d16598f` is an ancestor — no rewrite, no force-push, `PROGRESS.md`
+  the only file touched. Nothing deepened or re-fetched.
+- **~37th consecutive wait cycle.** No agent-side work is unblocked by waiting longer; whether the
+  schedule keeps firing is J.'s call, not something this file asks to change.
